@@ -2,6 +2,7 @@
 # Format: WORD PUZZLE# MM/DD/YY   (trailing @ = repeat answer)
 # Puzzle numbers with a/b suffix = NYT changed the answer mid-day (two valid words that date).
 # This file drives played-dates.json via build_played_dates.js and is appended to daily by update_wordle.js.
+SAUCE 1991 12/01/26
 WORTH 1990 11/30/26
 PEONY 1989 11/29/26
 WOOZY 1988 11/28/26
