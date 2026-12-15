@@ -330,49 +330,39 @@
         footer a { color: #818384; }
         footer a:hover { color: #d7dadc; }
     </style>
-<!-- HOUSE-AD:STYLE:START (Gammon Club house ad; Apple devices only) -->
+<!-- HOUSE-AD:STYLE:START (Gammon Club house ad; iPhone/iPad only; colors from the app's Theme.swift) -->
     <style>
-        #wl-ha{display:none;position:fixed;z-index:60;box-sizing:border-box;background:#1a1a1b;color:#d7dadc;font-size:.8rem;line-height:1.3}
-        .wlha-ios #wl-ha,.wlha-mac #wl-ha{display:block}
-        .wlha-ios #wl-ha{left:0;right:0;bottom:0;border-top:1px solid #3a3a3c;padding-bottom:env(safe-area-inset-bottom,0px)}
-        .wlha-ios body{padding-bottom:calc(1.5rem + 64px + env(safe-area-inset-bottom,0px))}
-        .wlha-mac #wl-ha{right:20px;bottom:20px;width:330px;border:1px solid #3a3a3c;border-radius:12px}
-        @media (max-width:1439px){.wlha-mac #wl-ha{display:none}} /* keep clear of the 720px column */
-        .wlha-in{position:relative;display:flex;align-items:center;gap:.6rem;max-width:720px;margin:0 auto;min-height:60px;padding:.4rem 2.4rem .4rem .75rem}
-        .wlha-mac .wlha-in{padding:.7rem 2.6rem .7rem .8rem}
-        #wl-ha img{flex:none;width:34px;height:34px;border-radius:8px}
-        .wlha-t{flex:1;min-width:0}
-        #wl-ha small{display:block;color:#818384;font-size:.7rem;letter-spacing:.03em;margin-bottom:1px}
-        #wl-ha b{color:#fff}
-        #wl-ha a{color:#6aaa64;font-weight:700;text-decoration:none;white-space:nowrap;margin-left:.3em}
-        #wl-ha a::after{content:"";position:absolute;inset:0}
-        #wl-ha a:hover{color:#d7dadc}
-        #wl-ha button{position:absolute;z-index:1;top:50%;right:0;transform:translateY(-50%);width:38px;height:44px;border:0;background:none;color:#818384;font:inherit;font-size:.9rem;cursor:pointer}
-        #wl-ha button:hover{color:#d7dadc}
-        #wl-ha a:focus-visible,#wl-ha button:focus-visible{outline:2px solid #c9b458;outline-offset:2px;border-radius:4px}
+        #wl-ha{display:none;position:fixed;z-index:60;left:0;right:0;bottom:0;background:#124640;border-top:2px solid #B9813F;padding-bottom:env(safe-area-inset-bottom,0px);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif;color:#F6F1E7}
+        .wlha-ios #wl-ha{display:block}
+        .wlha-ios body{padding-bottom:calc(1.5rem + 76px + env(safe-area-inset-bottom,0px))}
+        #wl-ha a{display:flex;align-items:center;min-height:72px;color:inherit;text-decoration:none;padding-right:2.4rem;position:relative}
+        .wlha-art{flex:none;display:block;align-self:stretch;width:104px;height:auto;min-height:72px}
+        .wlha-t{flex:1;min-width:0;padding:.45rem .4rem .45rem .1rem;font-size:15px;font-weight:600;line-height:1.25}
+        .wlha-t small{display:block;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:rgba(246,241,231,.62);margin-bottom:2px}
+        .wlha-t b{color:#FFB547;font-weight:800}
+        .wlha-c{position:absolute;right:12px;top:calc(50% + 8px);transform:translateY(-50%);font-size:24px;line-height:1;color:rgba(246,241,231,.62)}
+        #wl-ha button{position:absolute;top:0;right:0;width:36px;height:36px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+        #wl-ha button span{width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.28);color:#F6F1E7;font:700 11px/20px system-ui,sans-serif;text-align:center}
+        #wl-ha a:focus-visible,#wl-ha button:focus-visible{outline:2px solid #FFB547;outline-offset:-3px}
     </style>
     <!-- HOUSE-AD:STYLE:END -->
 </head>
 <body>
 <!-- HOUSE-AD:START -->
-<aside id="wl-ha" aria-label="From the maker of this site"><div class="wlha-in">
-<img src="data:image/webp;base64,UklGRjAFAABXRUJQVlA4ICQFAADQGACdASpAAEAAPm0wkkckIyGhKhZtEIANiWwAuzL7PVfFfkB7G1efwu0Jky7Yf1H3AfPL0e+YBzleaU/4H+V90f65/6D1QOtT9Af+R/1j02/aI/ci1pGqmrIxZqszGHquqbU+77dDfgySAeidpHZgDWW9YFU5KoOcPXA4S+tCoWjotLccuN//rTm7GF/Ni44waGaA/QNieWQmTbz7/Xh7QnhEgimBMBlwNpBBkwkz6eo7xBfjP1iVRCoBW/6AX6YoLW4Li3RKs8dM3UyD4kAA/u59mUKjz4fliSR6/hzX94n5G5HH3GGanEag8S7vCyJ//jwPihVZs+CwQP/8bcf/EZ64L5I2avUHk8la8rP9o5BcHdXYNoNkjJfRX3KNwfG37LgnbrUNHgBS27QV6FjLpS24wRDuQ7JKyk1n8HF+QPnOqnD7SDzeKOMv3Pj/P/hUIZD2O3bqhmoBBXD0SvtznpYnHykMo89x52AIWFeUDqt+tcFmwTtrG7t7oQVR19vNwWkBAWKbZLwfn6AZIiL5CJp0cnVS/fFKujUA0cFyKWepktY2xPUkeF3V/35QYEa3XgE3uliM2prLRoiZaerke2sGrpQZEEyf2pk8xP2s026m0M4USPSyyce67c86n+S+RscdeCFfcmxb5prP9SxqL6bPJ6NVe4C++O4ZSB4QflCfg3W/Apv6xsugmNR46xFnyk1zF6ION9qa9ssnBV19G8lNonM3mhXBHxmJNqAbQebN9adE6v/Hf4iY63laxP62vcZPDHsbdqK9NOf9DwrkjnxzHF6XTFFPQMvNANy1nIdlyso8anOZwHyYsWT5HX+ZMHDCCdSNXV3iEO2GIVdVjJGHYoGbqqJLLfvKL6PF4wR3NBe0g9T568VKwupc6c1m7/xXmapX6evs5OKfIn/lQERzdFNWZDrDQULOiXMqisgLfanuTbyUycLEO75Cxz1MYcWx0Qqr3YE15C7puk9ruGumKxwYJUOenlB2qjY86QsMYo0B8xntAe5pwRU50sII2EaTrk9nVjOvxCrVFPcdggAITBshib9VKDmHRLjCoa9WivDPPbHNv4D1B441uVstAc+fbrRyYr7RxmgR1VOJUP/kko+6abSy/1gfWxnOHYDQIcN6Ara0FCYnpBxK9MpMG5Pj0FAGRT1jIBwx9CNtIBfHPOjIGNUMgc4vuAhz9UCtkkdQUC0uGt6D1x02nc8xwhBNtcNjNDDY8xBz6Enk3Q1aBtgex2l3VLGtRx1iTjqM6OQlxQWLawV/spUYvKvrGUg1NFvqxOFCYQYE2C91apByULeXpz4sfiXhFPt2cq+P1VGHHKTO4tG1O7g9wGx1xJWlsqDHTvThB2yL0CH2Il5yXFfihlMbsyEztL6eQyQ5uCGsd8sFnk37T4DR9TKRltfqR3E1qzmn4JaajElL/VbU/ALIoyuu8aJR9GMMMqpleiRTR6P5cYM/Ezgsk6n3KIbDm8DU0E2Z3j7X50reJyxf5FV6J8sD+lFHWAfprdAzt0gQtEza8Uj2a9o4YwxtRHENQ9PxAAg8kWLhr8aKTmrvaCTlZhAabfp/34uMUATS2wwfcLm34TQj116iTgsY69H8CTpYLGCZ8jKgJiIBQ+kfzkgUUitRk9Pdgg/zJ2ZB5TMetp4O7YOfKUQqfG9+fnIxh/jEficTkYKMLYWNkRAMWXzYoCCVZ34CcXDfqv5V05fnJwhMNodqIqyYZseiTonTiLXiPguXcmVcHmx4oNoAAA==" width="34" height="34" alt="">
-<span class="wlha-t"><small>Another free game from the maker of this site</small><b>Gammon Club</b>: backgammon with friends, for iPhone, iPad &amp; Mac
-<a href="https://apps.apple.com/app/apple-store/id6829520239?pt=129181676&amp;ct=wordlelist-house-ios&amp;mt=8" aria-label="Get Gammon Club on the App Store">Get it ↗</a></span>
-<button type="button" aria-label="Dismiss Gammon Club promo">✕</button>
-</div></aside>
+<aside id="wl-ha" aria-label="From the maker of this site">
+<a href="https://apps.apple.com/app/apple-store/id6829520239?pt=129181676&amp;ct=wordlelist-house-ios&amp;mt=8"><svg class="wlha-art" viewBox="0 0 104 72" width="104" height="72" aria-hidden="true" focusable="false"><defs><linearGradient id="wlhf" x2="0" y2="1"><stop offset="0" stop-color="#5CC49E"/><stop offset="1" stop-color="#2A8E6B"/></linearGradient><linearGradient id="wlhd" x2="0" y2="1"><stop offset="0" stop-color="#FFF"/><stop offset="1" stop-color="#EDE6D8"/></linearGradient><linearGradient id="wlhx"><stop offset="0" stop-color="#124640" stop-opacity="0"/><stop offset="1" stop-color="#124640"/></linearGradient></defs><rect width="104" height="72" fill="url(#wlhf)"/><path fill="#D9564D" d="M-8 3h16l-8 30z"/><path fill="#FFF6E3" d="M-8 69h16l-8-30z"/><path fill="#FFF6E3" d="M8 3h16l-8 30z"/><path fill="#D9564D" d="M8 69h16l-8-30z"/><path fill="#D9564D" d="M24 3h16l-8 30z"/><path fill="#FFF6E3" d="M24 69h16l-8-30z"/><path fill="#FFF6E3" d="M40 3h16l-8 30z"/><path fill="#D9564D" d="M40 69h16l-8-30z"/><path fill="#D9564D" d="M56 3h16l-8 30z"/><path fill="#FFF6E3" d="M56 69h16l-8-30z"/><path fill="#FFF6E3" d="M72 3h16l-8 30z"/><path fill="#D9564D" d="M72 69h16l-8-30z"/><rect width="104" height="3" fill="#B9813F"/><rect y="69" width="104" height="3" fill="#B9813F"/><g transform="translate(34 30) rotate(-14)"><rect x="-10" y="-9" width="20" height="20" rx="4.5" fill="#000" opacity=".22"/><rect x="-10" y="-10" width="20" height="20" rx="4.5" fill="url(#wlhd)"/><g fill="#1B1F24"><circle cx="-5" cy="-5" r="1.9"/><circle cx="5" cy="-5" r="1.9"/><circle cx="0" cy="0" r="1.9"/><circle cx="-5" cy="5" r="1.9"/><circle cx="5" cy="5" r="1.9"/></g></g><g transform="translate(56 44) rotate(9)"><rect x="-10" y="-9" width="20" height="20" rx="4.5" fill="#000" opacity=".22"/><rect x="-10" y="-10" width="20" height="20" rx="4.5" fill="url(#wlhd)"/><g fill="#1B1F24"><circle cx="-5" cy="-5" r="1.9"/><circle cx="0" cy="0" r="1.9"/><circle cx="5" cy="5" r="1.9"/></g></g><rect x="60" width="44" height="72" fill="url(#wlhx)"/></svg><span class="wlha-t"><small>Another free game from us</small>Try <b>Gammon Club</b> — backgammon with friends.</span><span class="wlha-c" aria-hidden="true">›</span></a>
+<button type="button" aria-label="Dismiss Gammon Club promo"><span aria-hidden="true">✕</span></button>
+</aside>
 <script>
 (function () {
     var CAMPAIGN = 'gammon-2026-12', DAYS = 30; // new CAMPAIGN id = shows again for everyone
     var K = 'wl-house-dismissed:' + CAMPAIGN, el = document.getElementById('wl-ha'), d = document.documentElement,
-        ua = navigator.userAgent, mac = /Macintosh/.test(ua),
-        p = /iPhone|iPad|iPod/.test(ua) || (mac && navigator.maxTouchPoints > 1) ? 'ios' : mac ? 'mac' : '';
-    try { if (p && Date.now() - (+localStorage.getItem(K) || 0) < DAYS * 864e5) p = ''; } catch (e) {}
-    if (!p) { el.remove(); return; } // Android/Windows/Linux or dismissed: nothing
-    el.querySelector('a').href = 'https://apps.apple.com/app/apple-store/id6829520239?pt=129181676&ct=wordlelist-house-' + p + '&mt=8';
-    d.classList.add('wlha-' + p);
+        ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    try { if (ios && Date.now() - (+localStorage.getItem(K) || 0) < DAYS * 864e5) ios = false; } catch (e) {}
+    if (!ios) { el.remove(); return; } // Mac/Android/Windows/Linux or dismissed: nothing
+    d.classList.add('wlha-ios');
     el.querySelector('button').onclick = function () {
-        d.classList.remove('wlha-' + p); el.remove();
+        d.classList.remove('wlha-ios'); el.remove();
         try { localStorage.setItem(K, Date.now()); } catch (e) {}
     };
 })();
