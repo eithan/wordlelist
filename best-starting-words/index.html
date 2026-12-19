@@ -728,7 +728,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 gtag('js',new Date());gtag('config','G-6ZLZS6VNDN',{allow_google_signals:false,allow_ad_personalization_signals:false});
 (function(){var d=0,ev=['scroll','touchstart','keydown','pointerdown'];function go(){if(d)return;d=1;ev.forEach(function(e){removeEventListener(e,go)});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-6ZLZS6VNDN';document.head.appendChild(s);}
 ev.forEach(function(e){addEventListener(e,go,{once:true,passive:true})});
-function idle(){'requestIdleCallback' in window?requestIdleCallback(go,{timeout:3000}):setTimeout(go,2500);}
+function idle(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(go,{timeout:2000}):go()},5000);}
 document.readyState==='complete'?idle():addEventListener('load',idle);})();
 </script>
 <!-- End GA4 -->
