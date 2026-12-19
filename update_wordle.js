@@ -367,6 +367,11 @@ function injectWordList() {
 /* ── update sitemap.xml with today's lastmod ── */
 function updateSitemap() {
     const today = new Date().toISOString().split('T')[0];
+    // hand-edited pages: lastmod = the page's last commit date
+    const lastCommit = (file, fallback) => {
+        try { return run(`git log -1 --format=%cs -- ${file}`) || fallback; } catch (_) { return fallback; }
+    };
+    const solverDate = lastCommit('solver/index.html', '2026-07-06');
     const sitemap =
         `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -414,7 +419,7 @@ function updateSitemap() {
   </url>
   <url>
     <loc>https://wordlelist.com/solver/</loc>
-    <lastmod>2026-07-06</lastmod>
+    <lastmod>${solverDate}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

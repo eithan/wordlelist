@@ -135,6 +135,21 @@ function compute(A, repeats) {
     check(!A.some(a => /Q(?!U)/.test(a)), 'an answer has a Q not followed by U (copy says the QU rule has never been broken)');
     v.jqzx_pct = pct(A.filter(a => /[JQZX]/.test(a)).length);
 
+    /* A–Z letter-frequency table: answers containing each letter, then how
+       often it sits in each slot. Aggregate counts only, never words. */
+    const posCount = [0, 1, 2, 3, 4].map(p => {
+        const cnt = Object.fromEntries(LETTERS.map(c => [c, 0]));
+        A.forEach(a => { cnt[a[p]]++; });
+        return cnt;
+    });
+    const posMax = posCount.map(cnt => Math.max(...Object.values(cnt)));
+    const hasMax = Math.max(...Object.values(has));
+    v.letter_freq_rows = LETTERS.map(c => {
+        const cell = (k, top) => `<td class="num">${k === top ? `<strong>${k.toLocaleString('en-US')}</strong>` : k.toLocaleString('en-US')}</td>`;
+        return `\n                        <tr><td class="word-cell">${c}</td>${cell(has[c], hasMax)}<td class="num">${pct(has[c], 1)}</td>` +
+            posCount.map((cnt, p) => cell(cnt[c], posMax[p])).join('') + '</tr>';
+    }).join('') + '\n                    ';
+
     v.top_letter_chips = byHas.slice(0, 10).map(c =>
         `\n        <div class="letter-chip"><b>${c}</b><span>${pct(has[c])}</span></div>`).join('') + '\n    ';
 

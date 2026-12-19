@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wordle Repeat Answers – Every Word Used Before (Updated Daily)</title>
+    <title>Does Wordle Repeat Words? Every Repeat Answer, Updated Daily</title>
 
     <!-- SEO ─── -->
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -14,7 +14,7 @@
     <link rel="canonical" href="https://wordlelist.com/repeats/">
 
     <!-- Open Graph ─── -->
-    <meta property="og:title" content="Wordle Repeat Answers – Every Word Used Before">
+    <meta property="og:title" content="Does Wordle Repeat Words? Every Repeat Answer, Updated Daily">
     <meta property="og:image" content="https://wordlelist.com/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 
     <!-- Twitter Card ─── -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Wordle Repeat Answers – Every Word Used Before">
+    <meta name="twitter:title" content="Does Wordle Repeat Words? Every Repeat Answer, Updated Daily">
     <meta name="twitter:image" content="https://wordlelist.com/og-image.png">
 
     <!-- Structured Data ─── -->
@@ -45,9 +45,9 @@
 
     <!-- Descriptions + FAQ JSON-LD: generated daily by build_repeats.js ─── -->
     <!-- REPEATS-HEAD:START -->
-    <meta name="description" content="Every Wordle answer the New York Times has reused: 33 repeats since February 2026, about 1 in 10 puzzles. Full list with dates, plus a spoiler-free check on whether today's word is a repeat.">
-    <meta property="og:description" content="Every Wordle answer the New York Times has reused: 33 repeats since February 2026, about 1 in 10 puzzles. Full list with dates, plus a spoiler-free check on whether today's word is a repeat.">
-    <meta name="twitter:description" content="Every Wordle answer the New York Times has reused: 33 repeats since February 2026, about 1 in 10 puzzles. Full list with dates, plus a spoiler-free check on whether today's word is a repeat.">
+    <meta name="description" content="Does Wordle repeat answers? Yes, since Feb 2026: 33 repeats so far, about 1 in 10 puzzles. Full dated list + a spoiler-free check on today's word.">
+    <meta property="og:description" content="Does Wordle repeat answers? Yes, since Feb 2026: 33 repeats so far, about 1 in 10 puzzles. Full dated list + a spoiler-free check on today's word.">
+    <meta name="twitter:description" content="Does Wordle repeat answers? Yes, since Feb 2026: 33 repeats so far, about 1 in 10 puzzles. Full dated list + a spoiler-free check on today's word.">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -500,7 +500,7 @@
             </nav>
         </header>
 
-        <p class="intro">Until 2026, no Wordle answer had ever been used twice. Now old answers come back regularly. Here's <strong>every repeat so far</strong>, updated daily. Today's answer is never spoiled: the banner below only tells you whether it's a repeat.</p>
+        <p class="intro"><span id="repeats-answer"><!-- REPEATS-ANSWER:START --><strong>Yes, Wordle repeats words.</strong> Since February 2, 2026, the New York Times has reused 33 past answers, about 1 in 10 puzzles.<!-- REPEATS-ANSWER:END --></span> Until then, no Wordle answer had ever been used twice. Here's <strong>every repeat so far</strong>, updated daily. Today's answer is never spoiled: the banner below only tells you whether it's a repeat.</p>
 
         <div id="banner" class="banner" aria-hidden="true"></div>
         <div id="repeats-body">
@@ -603,7 +603,7 @@
 
         <section>
             <h2>Check Any Word</h2>
-            <p>Wondering about a particular word? Search the <a href="/">complete list of past Wordle answers</a>. Hover over or tap any word there to see every date it was played. Still stuck on today's puzzle? Try the <a href="/hint/">spoiler-free hints</a> or the <a href="/solver/">Wordle helper</a>.</p>
+            <p>Wondering about a particular word? Search the <a href="/">complete list of past Wordle answers</a>. Hover over or tap any word there to see every date it was played. Still stuck on today's puzzle? Try the <a href="/hint/">spoiler-free hints</a> or the <a href="/solver/">Wordle solver</a>, which uses this archive to cross out words that can't be today's answer.</p>
         </section>
 
         <section class="seo-content">
@@ -712,6 +712,7 @@
                     if (extended !== history) {
                         var s = R.stats(extended);
                         document.getElementById('repeats-body').innerHTML = R.renderBody(s, R.faq(s));
+                        document.getElementById('repeats-answer').innerHTML = R.answer(s);
                     }
                 } catch (e) { /* keep the static body */ }
             }

@@ -122,6 +122,13 @@ function faq(s) {
     return q;
 }
 
+/* ── the one-line direct answer at the top of the page (featured-snippet format) ── */
+function answer(s) {
+    if (!s.first) return `<strong>Not so far.</strong> In ${n(s.total)} puzzles, no Wordle answer has been used twice.`;
+    return `<strong>Yes, Wordle repeats words.</strong> Since ${longDate(s.first.date)}, the New York Times has reused ` +
+        `${n(s.count)} past answers, about ${s.ratio} puzzles.`;
+}
+
 function renderBody(s, questions) {
     const I = '        ';   // body indent inside .container
     const out = [];
@@ -204,7 +211,7 @@ function renderBody(s, questions) {
         `${I}<section>`,
         `${I}    <h2>Check Any Word</h2>`,
         `${I}    <p>Wondering about a particular word? Search the <a href="/">complete list of past Wordle answers</a>. Hover over or tap any word there to see every date it was played. ` +
-            `Still stuck on today's puzzle? Try the <a href="/hint/">spoiler-free hints</a> or the <a href="/solver/">Wordle helper</a>.</p>`,
+            `Still stuck on today's puzzle? Try the <a href="/hint/">spoiler-free hints</a> or the <a href="/solver/">Wordle solver</a>, which uses this archive to cross out words that can\'t be today\'s answer.</p>`,
         `${I}</section>`,
         '',
         `${I}<section class="seo-content">`,
@@ -258,5 +265,5 @@ function stats(history) {
 }
 
 
-return { parseHistory, withPending, analyse, stats, faq, renderBody, DAY_MS, n, fmt, monthName };
+return { parseHistory, withPending, analyse, stats, faq, answer, renderBody, DAY_MS, n, fmt, monthName };
 });

@@ -5,7 +5,8 @@
  * Reads answers.txt (canonical answer history) and rewrites the data-driven
  * parts of repeats/index.html: the meta descriptions and FAQ JSON-LD between
  * the REPEATS-HEAD markers, and the stats, tables and FAQ between the REPEATS
- * markers. Everything else on the page (styles, header, the client-side
+ * markers, and the one-line direct answer between the REPEATS-ANSWER markers.
+ * Everything else on the page (styles, header, the client-side
  * "is today a repeat?" banner) is hand-written and left alone.
  *
  * A repeat is any history entry whose word already appeared at a lower puzzle
@@ -25,7 +26,7 @@ const SRC  = path.join(REPO_DIR, 'answers.txt');
 const DEST = path.join(REPO_DIR, 'repeats', 'index.html');
 
 // repeat logic + body rendering, shared with the page's client-side script
-const { parseHistory, stats, faq, renderBody, n, monthName } = require('./repeats/repeats-core.js');
+const { parseHistory, stats, faq, answer, renderBody, n, fmt } = require('./repeats/repeats-core.js');
 
 /* ── parse answers.txt → [{ word, num, suffix, date }] oldest-first ── */
 function readHistory() {
@@ -34,8 +35,8 @@ function readHistory() {
 
 function renderHead(s, questions) {
     const desc = s.first
-        ? `Every Wordle answer the New York Times has reused: ${n(s.count)} repeats since ${monthName(s.first.date)}, ` +
-          `about ${s.ratio} puzzles. Full list with dates, plus a spoiler-free check on whether today's word is a repeat.`
+        ? `Does Wordle repeat answers? Yes, since ${fmt(s.first.date, { month: 'short', year: 'numeric' })}: ${n(s.count)} repeats so far, ` +
+          `about ${s.ratio} puzzles. Full dated list + a spoiler-free check on today's word.`
         : 'Every Wordle answer that has been used more than once, with dates, plus a spoiler-free check on whether today\'s word is a repeat.';
     const ld = {
         '@context': 'https://schema.org',
@@ -66,6 +67,7 @@ function build() {
     const questions = faq(s);
     let html = fs.readFileSync(DEST, 'utf-8');
     html = splice(html, '<!-- REPEATS-HEAD:START -->', '<!-- REPEATS-HEAD:END -->', renderHead(s, questions));
+    html = splice(html, '<!-- REPEATS-ANSWER:START -->', '<!-- REPEATS-ANSWER:END -->', answer(s));
     html = splice(html, '<!-- REPEATS:START -->', '<!-- REPEATS:END -->', renderBody(s, questions));
     fs.writeFileSync(DEST, html);
     return { repeats: s.count, through: s.latest.num };

@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wordle Helper | Smart Hints, Solver &amp; Word Finder</title>
+    <title>Wordle Solver &amp; Helper – Tap Your Board, Get the Best Guess</title>
 
     <!-- SEO ─── -->
-    <meta name="description" content="Free Wordle helper: enter your green, yellow and gray letters and see recommended next guesses. The only solver that knows whether today's answer has been played before — and rules out impossible words automatically.">
+    <meta name="description" content="Free Wordle solver &amp; helper: tap in your green, yellow and gray tiles to get the best next guess. Rules out past answers other solvers miss. No sign-up.">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -15,7 +15,7 @@
     <link rel="canonical" href="https://wordlelist.com/solver/">
 
     <!-- Open Graph ─── -->
-    <meta property="og:title" content="Wordle Helper – Smart Hints &amp; Word Finder">
+    <meta property="og:title" content="Wordle Solver &amp; Helper – Tap Your Board, Get the Best Guess">
     <meta property="og:description" content="Enter your green, yellow and gray letters and see recommended next guesses — with impossible words ruled out using today's played-before clue.">
     <meta property="og:image" content="https://wordlelist.com/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 
     <!-- Twitter Card ─── -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Wordle Helper – Spoiler-Smart">
+    <meta name="twitter:title" content="Wordle Solver &amp; Helper – Tap Your Board, Get the Best Guess">
     <meta name="twitter:description" content="See recommended next guesses for your board — with impossible words ruled out using today's played-before clue.">
     <meta name="twitter:image" content="https://wordlelist.com/og-image.png">
 
@@ -35,7 +35,7 @@
     {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Wordle Helper",
+        "name": "Wordle Solver & Helper",
         "url": "https://wordlelist.com/solver/",
         "applicationCategory": "GameApplication",
         "operatingSystem": "Any",
@@ -66,7 +66,7 @@
                 "name": "What makes this helper different from other Wordle solvers?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "It knows — spoiler-free — whether today's answer has ever been played before. On most days the answer is brand new, which means all 1,800+ past answers are impossible and get ruled out automatically. No other solver has this data."
+                    "text": "It knows — spoiler-free — whether today's answer has ever been played before. On most days the answer is brand new, which means all of the nearly 2,000 past answers are impossible and get ruled out automatically. No other solver has this data."
                 }
             },
             {
@@ -83,6 +83,38 @@
                 "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "It simulates Wordle's exact coloring rules, including the tricky duplicate cases — for example, a gray tile for a letter that is yellow elsewhere correctly means the answer contains exactly one copy of that letter."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is using a Wordle solver cheating?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Only if you decide it is. Wordle has no rule against help, and plenty of players use a solver after the game to learn, or on guess five to save a streak. If you want to keep it fair for yourself, try spoiler-free hints first, or play your own guesses and use the solver only to check them. It never shows today's answer: it only suggests words that fit the board you enter."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does the Wordle solver work in hard mode?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Every recommended guess is a word that still fits all of your clues, so it keeps every green in place and uses every yellow letter. That makes each pick a legal hard-mode guess. There's no separate hard-mode switch because you don't need one."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How many Wordle answers are possible?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The original game shipped with 2,315 answer words. The New York Times has edited that list since and doesn't publish it. Nearly 2,000 different words have been answers so far, and since 2026 old answers can come back. This solver starts from nearly 13,000 valid five-letter words, ranked by how likely each is to be the answer, and the count above the list shows how many still fit your board."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What's the best second guess in Wordle?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It depends on what your first guess found. If it found little, test five new common letters. If it found a green or two, keep them and try the likeliest letters for the open slots. Once your first row is in, the solver's recommended next guesses do this math for you: each is scored on how evenly it splits the words still left and how likely it is to be the answer itself. For a fixed two-word plan, see the strongest opening pairs on the best starting words page."
                 }
             }
         ]
@@ -573,6 +605,20 @@
         .seo-content summary:hover { color: #538d4e; }
         .seo-content details p { padding-left: 1rem; margin-top: 0.3rem; }
 
+        /* comparison table + worked-example board */
+        .cmp-wrap { overflow-x: auto; margin: 0.4rem 0 0.9rem; }
+        .cmp { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+        .cmp th, .cmp td { padding: 0.45rem 0.55rem; border-bottom: 1px solid #2a2a2c; text-align: left; vertical-align: top; }
+        .cmp th { color: #818384; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+        .cmp td:first-child { color: #d7dadc; }
+        .cmp td.yes { color: #538d4e; font-weight: 800; text-align: center; }
+        .ex-board { display: grid; gap: 4px; justify-content: center; margin: 0.6rem 0 1rem; }
+        .ex-row { display: grid; grid-template-columns: repeat(5, 2.1rem); gap: 4px; }
+        .ex-tile { height: 2.1rem; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: 1.05rem; }
+        .ex-tile.g { background: #538d4e; }
+        .ex-tile.y { background: #c9b458; }
+        .ex-tile.x { background: #3a3a3c; }
+
         /* ─── Footer ─── */
         footer {
             text-align: center;
@@ -629,7 +675,7 @@
         <header>
             <h1>
                 <span class="title-wordle"><span class="c-green">W</span><span class="c-yellow">O</span><span class="c-light">R</span><span class="c-green">D</span><span class="c-yellow">L</span><span class="c-light">E</span></span>
-                <span class="title-sub">HELPER</span>
+                <span class="title-sub">SOLVER &amp; HELPER</span>
             </h1>
             <nav class="nav-links">
                 <a href="/">← All past answers</a>
@@ -637,7 +683,7 @@
             </nav>
         </header>
 
-        <p class="intro">Enter your green, yellow and gray letters to see recommended next guesses.<button type="button" class="help-toggle" id="helpToggle" aria-label="How it works" aria-expanded="false" aria-controls="helpTip">?</button></p>
+        <p class="intro">A free Wordle solver and helper: tap in your green, yellow and gray letters and get the best next guess.<button type="button" class="help-toggle" id="helpToggle" aria-label="How it works" aria-expanded="false" aria-controls="helpTip">?</button></p>
         <div class="help-tip" id="helpTip" role="note" hidden>Recreate your board: <strong>tap the row and type</strong> your guess, then tap each letter to match its color. The list below filters live as you go — words that <strong>can't</strong> be today's answer are crossed out, thanks to our <a href="/">played-before archive</a>.</div>
 
         <div id="banner" class="banner" aria-hidden="true"></div>
@@ -658,8 +704,35 @@
 
         <section class="seo-content">
             <h2>A Wordle Helper With a Clue No Solver Has</h2>
-            <p>Every Wordle solver can filter words by your greens, yellows and grays. This one knows something extra: whether <strong>today's answer has ever been played before</strong>. Most days it hasn't — which means every one of the 1,800+ <a href="/">past Wordle answers</a> is impossible and gets crossed out automatically. On the rare repeat day, the logic flips: only past answers remain. Either way the candidate list shrinks dramatically, and it never uses the answer itself — just a yes/no fact.</p>
+            <p>Every Wordle solver can filter words by your greens, yellows and grays. This one knows something extra: whether <strong>today's answer has ever been played before</strong>. Most days it hasn't — which means every one of the nearly 2,000 <a href="/">past Wordle answers</a> is impossible and gets crossed out automatically. On the rare repeat day, the logic flips: only past answers remain. Either way the candidate list shrinks dramatically, and it never uses the answer itself — just a yes/no fact.</p>
             <p>Recommended guesses balance two things: how likely a word is to be the answer — learned from every past answer, which is why plurals and past-tense words rank low — and how well it splits the words still left, so a wrong guess still narrows the field. The picks stay words you'll actually recognize rather than obscure letter-dumps. For the strongest opening moves, see our <a href="/best-starting-words/">best starting words</a> analysis. Want to get better without any help? Read the <a href="/how-to-win/">data-backed strategy guide</a>, or take it one clue at a time on the <a href="/hint/">daily hint page</a>.</p>
+
+            <h2>Why This Wordle Solver Is Different</h2>
+            <p>Most Wordle solvers do the same basic job: filter a dictionary by your greens, yellows and grays. Here's what this one adds, compared with the typical solver we checked:</p>
+            <div class="cmp-wrap">
+                <table class="cmp">
+                    <thead>
+                        <tr><th>Feature</th><th>This solver</th><th>Typical solver</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Rules out past answers that can't be today's (played-before filter)</td><td class="yes">✓</td><td>None we checked</td></tr>
+                        <tr><td>Ranks guesses by how likely each word is to be the answer, learned from every real answer</td><td class="yes">✓</td><td>Often letter information or word popularity only</td></tr>
+                        <tr><td>Tap-your-board input that filters live, no Search button</td><td class="yes">✓</td><td>Varies; many use separate text boxes</td></tr>
+                        <tr><td>Correct double-letter rules (gray + yellow = exactly one copy)</td><td class="yes">✓</td><td>Varies</td></tr>
+                        <tr><td>Daily "never played before" openers</td><td class="yes">✓</td><td>Varies</td></tr>
+                        <tr><td>Free, no sign-up, never shows today's answer</td><td class="yes">✓</td><td>Varies</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The first row is the big one. Since February 2026 Wordle has <a href="/repeats/">started reusing old answers</a>, but only about 1 in 10 days. So on most days every past answer is impossible, and on a repeat day only past answers are possible. Either way, a big part of the word list drops out before you even type, and the solver tells you which kind of day it is without ever revealing the word.</p>
+
+            <h2>How to Use the Wordle Solver: A Worked Example</h2>
+            <p>Say you open with <strong>SOARE</strong> and only the E comes back green. Then you try <strong>GUILT</strong>: the U is green and the G is yellow. Your board looks like this:</p>
+            <div class="ex-board" role="img" aria-label="Wordle solver example: two guesses entered, 8 words left. SOARE with E green; GUILT with G yellow and U green."><div class="ex-row"><span class="ex-tile x">S</span><span class="ex-tile x">O</span><span class="ex-tile x">A</span><span class="ex-tile x">R</span><span class="ex-tile g">E</span></div><div class="ex-row"><span class="ex-tile y">G</span><span class="ex-tile g">U</span><span class="ex-tile x">I</span><span class="ex-tile x">L</span><span class="ex-tile x">T</span></div></div>
+            <p><strong>1. Type your first guess.</strong> Tap the board, type SOARE, then tap the E until it turns green. The other four stay gray. When the row is complete, the solver applies every gray: no S, O, A or R anywhere, and only one E, at the end. About 300 words still fit.</p>
+            <p><strong>2. Add your second guess.</strong> A new row appears with the green E already locked in place. Type GUILT, tap the U to green and the G to yellow. Now the answer has a U second, an E last, and a G somewhere other than first, with no I, L or T. <strong>Only 8 words still fit.</strong></p>
+            <p><strong>3. Let the played-before clue finish the job.</strong> On a day when today's answer has never been played, past answers among those 8 are crossed out. On this board that's half of them, so you're down to a handful. What's left is listed best guess first: words that are likely to be the answer and that split the rest well if they aren't.</p>
+            <p>When only a few words are left, tap one to enter it on the board. If you get a color wrong, tap the tile again, or clear the row with ×.</p>
 
             <h2>Frequently Asked Questions</h2>
             <details>
@@ -677,6 +750,22 @@
             <details>
                 <summary>How are repeated letters handled?</summary>
                 <p>It simulates Wordle's exact coloring rules. A gray tile for a letter that's yellow or green elsewhere correctly means "no more copies of this letter" — the case most solvers get wrong.</p>
+            </details>
+            <details>
+                <summary>Is using a Wordle solver cheating?</summary>
+                <p>Only if you decide it is. Wordle has no rule against help, and plenty of players use a solver after the game to learn, or on guess five to save a streak. If you want to keep it fair for yourself, try the <a href="/hint/">spoiler-free hints</a> first, or play your own guesses and use the solver only to check them. It never shows today's answer: it only suggests words that fit the board you enter.</p>
+            </details>
+            <details>
+                <summary>Does the Wordle solver work in hard mode?</summary>
+                <p>Yes. Every recommended guess is a word that still fits all of your clues, so it keeps every green in place and uses every yellow letter. That makes each pick a legal hard-mode guess. There's no separate hard-mode switch because you don't need one.</p>
+            </details>
+            <details>
+                <summary>How many Wordle answers are possible?</summary>
+                <p>The original game shipped with 2,315 answer words. The New York Times has edited that list since and doesn't publish it. Nearly 2,000 different words have been answers so far (see the <a href="/stats/">Wordle stats</a>), and since 2026 old answers can come back. This solver starts from nearly 13,000 valid five-letter words, ranked by how likely each is to be the answer, and the count above the list shows how many still fit your board.</p>
+            </details>
+            <details>
+                <summary>What's the best second guess in Wordle?</summary>
+                <p>It depends on what your first guess found. If it found little, test five new common letters. If it found a green or two, keep them and try the likeliest letters for the open slots. Once your first row is in, the solver's recommended next guesses do this math for you: each is scored on how evenly it splits the words still left and how likely it is to be the answer itself. For a fixed two-word plan, see the strongest opening pairs on <a href="/best-starting-words/">best starting words</a>.</p>
             </details>
         </section>
 
