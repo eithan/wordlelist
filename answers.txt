@@ -2,6 +2,7 @@
 # Format: WORD PUZZLE# MM/DD/YY   (trailing @ = repeat answer)
 # Puzzle numbers with a/b suffix = NYT changed the answer mid-day (two valid words that date).
 # This file drives played-dates.json via build_played_dates.js and is appended to daily by update_wordle.js.
+STUCK 2009 12/19/26
 TREAD 2008 12/18/26
 VROOM 2007 12/17/26
 LAYUP 2006 12/16/26
