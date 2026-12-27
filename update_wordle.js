@@ -12,7 +12,8 @@
  *   5. Fetch new answer from NYT API  →  current.txt
  *   6. Write meta.json with wordle_date  (= today's date in UTC+14)
  *   7. Rebuild pages derived from the history (played-dates.json,
- *      repeats/index.html), the homepage word list and sitemap, and catch up
+ *      repeats/index.html, words/<word>/ pages), the homepage word list and
+ *      sitemap, and catch up
  *      the hint page stamp (stamp_hint.js also runs on its own at midnight ET)
  *   8. git commit + push
  *
@@ -215,6 +216,21 @@ function buildStatsPages() {
         r.warnings.forEach(w => log(`⚠️  stats copy: ${w}`));
     } catch (e) {
         log(`⚠️  stats pages rebuild failed: ${e.message}`);
+    }
+}
+
+/* ── per-word pages ──
+ *  build_word_pages.js writes /words/<word>/ for past answers at least two
+ *  days old (US Eastern), from answers.txt only. Which words, and the noindex
+ *  rollback switch, live in data/word-pages-pilot.json. Logs counts only.
+ */
+function buildWordPages() {
+    try {
+        const { build } = require('./build_word_pages.js');
+        const r = build();
+        log(`Word pages: ${r.pages} pages, ${r.changed} changed, ${r.removed} removed (gated at ${r.gate})`);
+    } catch (e) {
+        log(`⚠️  word pages rebuild failed: ${e.message}`);
     }
 }
 
@@ -425,7 +441,13 @@ function updateSitemap() {
   </url>
 </urlset>
 `;
-    fs.writeFileSync(`${REPO_DIR}/sitemap.xml`, sitemap);
+    let out = sitemap;
+    try {
+        out = require('./build_word_pages.js').addToSitemap(sitemap);
+    } catch (e) {
+        log(`⚠️  word pages not added to sitemap: ${e.message}`);
+    }
+    fs.writeFileSync(`${REPO_DIR}/sitemap.xml`, out);
     log(`Updated sitemap.xml with lastmod ${today}`);
 }
 
@@ -503,11 +525,13 @@ async function main() {
           catch up the hint stamp */
     injectWordList();
     buildStatsPages();
+    buildWordPages();
     updateSitemap();
     stampHint();
 
     /* 10. commit + push */
     run('git add words.txt safe.txt prior.txt current.txt meta.json index.html sitemap.xml answers.txt played-dates.json repeats/index.html hint/index.html stats/index.html best-starting-words/index.html how-to-win/index.html');
+    run('git add -A words');
     let committed = false;
     try {
         run(`git commit -m "Daily update: ${wordleDate}${newWord ? ' — ' + ' (REDACTED newWord)' : ' (word fetch failed)'}"`);

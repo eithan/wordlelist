@@ -263,6 +263,19 @@
         }
 
         .search-clear.visible { opacity: 1; }
+
+        /* exact-match answer line under the search box (hidden at rest) */
+        .lookup {
+            max-width: 480px;
+            margin: 0.7rem auto 0;
+            font-size: 0.92rem;
+            color: #d7dadc;
+            letter-spacing: 0.02em;
+        }
+        .lookup[hidden] { display: none; }
+        .lookup strong { color: #538d4e; }
+        .lookup a { color: #538d4e; }
+        .lookup a:hover { color: #d7dadc; }
         .search-clear:hover   { color: #d7dadc; }
 
         /* also suppress native × on mobile — we use our own everywhere */
@@ -530,6 +543,7 @@
                 <input type="search" id="search" placeholder="Filter words…" autocomplete="off" spellcheck="false">
                 <button class="search-clear" id="searchClear" aria-label="Clear search">&#x2715;</button>
             </div>
+            <p class="lookup" id="lookup" aria-live="polite" hidden></p>
         </header>
 
         <p class="intro">A complete, searchable list of all past Wordle answers. Check if any word has been a Wordle word — updated daily, spoiler-free. Need a <a href="/hint/">hint</a>?</p>
@@ -756,6 +770,15 @@
         var searchTimer   = null;
         var lastQuery     = null;   // last rendered query (null = nothing rendered yet)
 
+        // ?word= prefills the search (letters only; canonical stays /)
+        try {
+            var wordParam = new URLSearchParams(location.search).get('word');
+            if (wordParam && /^[a-z]{1,5}$/i.test(wordParam.trim())) {
+                searchEl.value = wordParam.trim();
+                searchClearEl.classList.add('visible');
+            }
+        } catch (e) { /* no URLSearchParams: ignore */ }
+
         function applyFilter() {
             var q = searchEl.value.trim().toUpperCase();
             // toggle × visibility (cheap — always kept in sync)
@@ -770,6 +793,60 @@
             var intro  = document.querySelector('.intro');
             if (banner) banner.style.display = q ? 'none' : '';
             if (intro)  intro.style.display  = q ? 'none' : '';
+            lookup(q);
+        }
+
+        /* ── exact-match answer line ──
+         *  A full five-letter query gets one line: "Yes — WORD was Wordle #N
+         *  on DATE" (+ a link to its /words/ page when there is one) or "No —
+         *  not (yet) a Wordle answer, as of #N". Only puzzles at least two days
+         *  old by the visitor's local date count, so it never says anything
+         *  about today's or yesterday's answer. If the word has no such use
+         *  but the list above shows it (a recent answer the list already
+         *  includes), the line stays hidden rather than contradict the list.
+         *  Data (played-dates.json, words/pages.json) loads on first use.
+         */
+        var lookupEl = document.getElementById('lookup');
+        var lookupData = null, lookupPromise = null;
+        function lookupLoad() {
+            if (!lookupPromise) lookupPromise = Promise.all([
+                fetch('played-dates.json').then(function (r) { return r.json(); }),
+                fetch('words/pages.json').then(function (r) { return r.json(); }).catch(function () { return []; })
+            ]).then(function (res) { lookupData = { dates: res[0], pages: res[1] }; });
+            return lookupPromise;
+        }
+        function lookupParse(s) { var m = s.split('/'); return Date.UTC(2000 + +m[2], +m[0] - 1, +m[1]); }
+        function lookupShow(t) { return new Date(t).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }); }
+        function lookup(q) {
+            if (!lookupEl) return;
+            if (!/^[A-Z]{5}$/.test(q)) { lookupEl.hidden = true; return; }
+            lookupLoad().then(function () {
+                if (searchEl.value.trim().toUpperCase() !== q) return;   // query moved on
+                var d = new Date(), gate = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - 2 * 864e5;
+                var uses = [], latest = 0;
+                Object.keys(lookupData.dates).forEach(function (k) {
+                    lookupData.dates[k].forEach(function (u) {
+                        var t = lookupParse(u[1]);
+                        if (t > gate) return;
+                        if (u[0] > latest) latest = u[0];
+                        if (k === q) uses.push([u[0], t]);
+                    });
+                });
+                uses.sort(function (a, b) { return a[0] - b[0]; });
+                var w = q.toLowerCase(), html;
+                if (uses.length) {
+                    html = '<strong>Yes</strong> — ' + q + ' was Wordle ' + uses.map(function (u) {
+                        return '#' + u[0].toLocaleString('en-US') + ' on ' + lookupShow(u[1]);
+                    }).join(' and ') + '.';
+                    if (lookupData.pages.indexOf(w) !== -1) html += ' <a href="/words/' + w + '/">Details →</a>';
+                } else if (displayWords.indexOf(q) !== -1) {
+                    lookupEl.hidden = true; return;
+                } else {
+                    html = 'No — ' + q + ' is not (yet) a Wordle answer' + (latest ? ', as of #' + latest.toLocaleString('en-US') : '') + '.';
+                }
+                lookupEl.innerHTML = html;   // q is [A-Z]{5}, so HTML-safe
+                lookupEl.hidden = false;
+            }).catch(function () { lookupEl.hidden = true; });
         }
 
         function applyFilterNow() {
