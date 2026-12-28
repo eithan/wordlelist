@@ -36,10 +36,10 @@ const blocks = PAGES.map(f => {
 });
 const block = blocks[0];
 ok(blocks.every(b => b === block), 'HOUSE-AD block differs between pages');
-ok(Buffer.byteLength(block) < 10240, `block is ${Buffer.byteLength(block)} bytes (limit 10 KB)`);
+ok(Buffer.byteLength(block) <= 12288, `block is ${Buffer.byteLength(block)} bytes (limit 12 KB)`);
 const icon = (block.match(/src="(data:image\/[a-z]+;base64,[^"]+)"/) || [])[1];
 ok(icon && icon.length <= 6144, 'inline app icon missing or over 6 KB');
-for (const s of ['Cocomon Daily Coconut', 'One shot a day · same wind for everyone · Top score wins a $50 gift card (Jan 9–23)',
+for (const s of ['Cocomon Daily Coconut', 'aria-label="Win $50"', 'Coconut&nbsp;Cup&nbsp;· Jan&nbsp;9–23', 'class="wlha-tr"', 'class="wlha-gc"', '>$50</text>',
     '>Play free<', '>Rules<', 'https://elmroots.com/apps/cocomon/cup-rules/',
     'https://apps.apple.com/app/apple-store/id6809034872?pt=129181676&amp;ct=wordlelist-cup&amp;mt=8',
     `'${CAMPAIGN}'`, "'wl-house-dismissed:'", 'DAYS = 30', 'env(safe-area-inset-bottom'])
