@@ -355,6 +355,9 @@ const STYLE = `
         footer a { color: #818384; }
         footer a:hover { color: #d7dadc; }`;
 
+/* Temporary house ad: the homepage's HOUSE-AD block, copied verbatim (none there = none here). */
+const HOUSE_AD = ((() => { try { return fs.readFileSync(path.join(__dirname, 'index.html'), 'utf-8'); } catch (_) { return ''; } })()
+    .match(/<!-- HOUSE-AD:START[\s\S]*?<!-- HOUSE-AD:END -->\n/) || [''])[0];
 const LOGO = '<a class="logo" href="/" aria-label="Wordlelist home"><span class="c-green">W</span><span class="c-yellow">O</span><span class="c-light">R</span><span class="c-green">D</span><span class="c-yellow">L</span><span class="c-light">E</span></a>';
 const FOOTER = `<footer><a href="/">all past answers</a> · <a href="/hint/">today's hint</a> · <a href="/solver/">helper</a> · <a href="/best-starting-words/">best starting words</a> · <a href="/stats/">stats</a> · <a href="/repeats/">repeat answers</a> · wordlelist.com</footer>`;
 
@@ -445,7 +448,7 @@ ${jsonLd(p)}
     </style>
 </head>
 <body>
-    <div class="container">
+${HOUSE_AD}    <div class="container">
         <header>
             ${LOGO}
             <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wordlelist</a> › <a href="/words/">Word checks</a> › ${p.W}</nav>
@@ -525,7 +528,7 @@ function renderHub(ctx) {
     </style>
 </head>
 <body>
-    <div class="container">
+${HOUSE_AD}    <div class="container">
         <header>
             ${LOGO}
             <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wordlelist</a> › Word checks</nav>

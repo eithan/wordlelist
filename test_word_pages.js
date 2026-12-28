@@ -147,6 +147,7 @@ function playedDates() {
 }
 
 function stubRun(html, files, preset, nowMs) {
+    html = html.replace(/<!-- HOUSE-AD:START[\s\S]*?<!-- HOUSE-AD:END -->/, '');   // banner has its own test
     const scripts = [...html.matchAll(/<script>\s*([\s\S]*?)<\/script>/g)].map(m => m[1]);
     const els = {}, handlers = {};
     const el = id => ({

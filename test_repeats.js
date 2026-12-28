@@ -37,7 +37,8 @@ const FIX = {
 
 /* ── stubbed browser: run a page's inline script, report what it did ── */
 function runPage(file, data, nowMs) {
-    const html = fs.readFileSync(path.join(DIR, file), 'utf-8');
+    const html = fs.readFileSync(path.join(DIR, file), 'utf-8')
+        .replace(/<!-- HOUSE-AD:START[\s\S]*?<!-- HOUSE-AD:END -->/, '');   // banner has its own test
     const inline = html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
     const els = {};
     const el = () => ({
