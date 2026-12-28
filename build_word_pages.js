@@ -315,6 +315,12 @@ const STYLE = `
         .answer .yes { display: block; color: #538d4e; font-size: 1.6rem; font-weight: 800; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
         .answer p { font-size: 1.02rem; line-height: 1.55; }
         .answer .sub { color: #818384; font-size: 0.85rem; margin-top: 0.4rem; }
+        .answer .lead { margin-bottom: 0.5rem; }
+        .answer .use { line-height: 1.35; margin: 0.35rem 0; }
+        .answer .use b { display: block; color: #d7dadc; font-size: 1.15rem; }
+        .answer .use span { color: #a5a7a9; font-size: 0.95rem; }
+        .answer .ago { color: #a5a7a9; font-size: 0.9rem; margin-top: 0.3rem; }
+        .answer .ago:empty { display: none; }
         section { margin-bottom: 2rem; }
         h2 { color: #d7dadc; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 0.7rem; }
         section > p { color: #818384; font-size: 0.9rem; line-height: 1.7; margin-bottom: 0.7rem; }
@@ -365,7 +371,7 @@ const CHECKER_JS = `
         function show(s) { return new Date(parse(s)).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }); }
         if (ago) {
             var days = Math.round((localDay() - +ago.getAttribute('data-date')) / 864e5);
-            if (days > 1) ago.textContent = ' That was ' + (days > 730 ? (days / 365.25).toFixed(1) + ' years' : days.toLocaleString('en-US') + ' days') + ' ago.';
+            if (days > 1) ago.textContent = (days > 730 ? (days / 365.25).toFixed(1) + ' years' : days.toLocaleString('en-US') + ' days') + ' ago';
         }
         var data = null, pages = null;
         function load() {
@@ -448,8 +454,10 @@ ${jsonLd(p)}
         <h1>${esc(p.h1)}</h1>
         <div class="answer">
             <span class="yes">YES</span>
-            <p>${esc(p.answerText)}<span id="ago" data-date="${p.last.date.getTime()}"></span></p>
-            <p class="sub">${p.uses.length > 1 ? `First used ${shortDate(p.first.date)}, most recently ${shortDate(p.last.date)}. ` : ''}${esc(p.validNote)}</p>
+            <p class="lead">${p.W} was the Wordle answer ${p.uses.length === 1 ? 'once' : esc(times(p.uses.length))}</p>
+            ${p.uses.map(u => `<p class="use"><b>Wordle #${n(u.num)}</b><span>${longDate(u.date)}</span></p>`).join('\n            ')}
+            <p class="ago" id="ago" data-date="${p.last.date.getTime()}"></p>
+            <p class="sub">${esc(p.validNote)}</p>
         </div>
 
         <section>
