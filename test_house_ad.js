@@ -39,7 +39,7 @@ ok(blocks.every(b => b === block), 'HOUSE-AD block differs between pages');
 ok(Buffer.byteLength(block) <= 16384, `block is ${Buffer.byteLength(block)} bytes (limit 16 KB)`);
 const icon = (block.match(/src="(data:image\/[a-z]+;base64,[^"]+)"/) || [])[1];
 ok(icon && icon.length <= 6144, 'inline app icon missing or over 6 KB');
-for (const s of ['aria-label="Win $50"', 'aria-label="Cocomon"', '<span aria-hidden="true">🥥🏆</span>', 'aria-label="Jan 9–23"', 'class="wlha-gc"', '>$50</text>',
+for (const s of ['aria-label="Win $50"', 'aria-label="Jan 9–23"', 'class="wlha-gc"', '>$50</text>',
     'aria-label="Play free"', 'SIL OFL 1.1',
     'https://apps.apple.com/app/apple-store/id6809034872?pt=129181676&amp;ct=wordlelist-cup&amp;mt=8',
     `'${CAMPAIGN}'`, "'wl-house-dismissed:'", 'DAYS = 30', 'env(safe-area-inset-bottom'])
@@ -97,6 +97,7 @@ r.links[1].handlers.click();
 r.links[0].handlers.click();
 ok(r.events()[1][0] === 'house_ad_click' && r.events()[1][1].target === 'app' && r.events()[2][1].target === 'app', 'click events wrong');
 ok(!/data-t="rules"|cup-rules/.test(block), 'Rules link should be gone');
+ok(!/Cocomon"|🥥/.test(block), 'Cocomon line should be gone');
 r.docHandlers.focusin({ target: { tagName: 'INPUT' } });
 ok(r.classes.has('wlha-kb'), 'not hidden while an input is focused');
 r.docHandlers.focusout({});
