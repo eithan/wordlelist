@@ -41,10 +41,11 @@ const icon = (block.match(/src="(data:image\/[a-z]+;base64,[^"]+)"/) || [])[1];
 ok(icon && icon.length <= 6144, 'inline app icon missing or over 6 KB');
 for (const s of ['aria-label="Win $50"', 'aria-label="Jan 9–23"', 'class="wlha-gc"', '>$50</text>',
     'aria-label="Play free"', 'SIL OFL 1.1',
-    'https://apps.apple.com/app/apple-store/id6809034872?pt=129181676&amp;ct=wordlelist-cup&amp;mt=8',
+    'data-t="landing" href="https://elmroots.com/apps/cocomon/view/cup/?src=wordlelist"',
     `'${CAMPAIGN}'`, "'wl-house-dismissed:'", 'DAYS = 30', 'env(safe-area-inset-bottom'])
     ok(block.includes(s), `block is missing ${s}`);
-ok(!/<script[^>]*\ssrc=/i.test(block) && !/https?:\/\/(?!apps\.apple\.com|www\.w3\.org\/2000\/svg)/.test(block), 'block loads or links something unexpected');
+ok(!/<script[^>]*\ssrc=/i.test(block) && !/https?:\/\/(?!elmroots\.com\/apps\/cocomon\/view\/cup\/\?src=wordlelist"|www\.w3\.org\/2000\/svg)/.test(block), 'block loads or links something unexpected');
+ok(!/apps\.apple\.com|data-t="app"/.test(block), 'banner should link the Cup landing page, not the App Store');
 
 const WP = require('./build_word_pages.js');
 const built = WP.build({ dryRun: true });
@@ -65,7 +66,7 @@ ok(!wlCupLive(Date.UTC(2026, 11, 28)) && !wlCupLive(Date.UTC(2028, 0, 15)), 'gat
 /* ── 3. stubbed browser ── */
 function run({ ua = IPHONE, now = LIVE, search = '', stored = null, touch = 0, gtag = false } = {}) {
     const classes = new Set(), store = stored === null ? {} : { [`wl-house-dismissed:${CAMPAIGN}`]: String(stored) };
-    const docHandlers = {}, links = ['app', 'app'].map(t => ({ t, handlers: {} }));
+    const docHandlers = {}, links = ['landing', 'landing'].map(t => ({ t, handlers: {} }));
     const el = {
         removed: false, remove() { this.removed = true; },
         querySelectorAll: () => links.map(l => ({ getAttribute: () => l.t, addEventListener: (e, f) => { l.handlers[e] = f; } })),
@@ -95,7 +96,7 @@ ok(!r.el.removed && r.classes.has('wlha-on'), 'iPhone in window: banner not show
 ok(JSON.stringify(r.events()) === JSON.stringify([['house_ad_view', { campaign: CAMPAIGN, transport_type: 'beacon' }]]), 'view event not queued once via dataLayer');
 r.links[1].handlers.click();
 r.links[0].handlers.click();
-ok(r.events()[1][0] === 'house_ad_click' && r.events()[1][1].target === 'app' && r.events()[2][1].target === 'app', 'click events wrong');
+ok(r.events()[1][0] === 'house_ad_click' && r.events()[1][1].target === 'landing' && r.events()[2][1].target === 'landing', 'click events wrong');
 ok(!/data-t="rules"|cup-rules/.test(block), 'Rules link should be gone');
 ok(!/Cocomon"|🥥/.test(block), 'Cocomon line should be gone');
 r.docHandlers.focusin({ target: { tagName: 'INPUT' } });
