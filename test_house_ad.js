@@ -39,12 +39,12 @@ ok(blocks.every(b => b === block), 'HOUSE-AD block differs between pages');
 ok(Buffer.byteLength(block) <= 16384, `block is ${Buffer.byteLength(block)} bytes (limit 16 KB)`);
 const icon = (block.match(/src="(data:image\/[a-z]+;base64,[^"]+)"/) || [])[1];
 ok(icon && icon.length <= 6144, 'inline app icon missing or over 6 KB');
-for (const s of ['aria-label="Win $50"', '>Cocomon <i aria-hidden="true">🥥🏆</i></b><span>JAN&nbsp;9–23</span><', 'class="wlha-gc"', '>$50</text>',
-    '>Play free<', '>Rules<', 'https://elmroots.com/apps/cocomon/cup-rules/',
+for (const s of ['aria-label="Win $50"', 'aria-label="Cocomon"', '<span aria-hidden="true">🥥🏆</span>', 'aria-label="Jan 9–23"', 'class="wlha-gc"', '>$50</text>',
+    'aria-label="Play free"', 'SIL OFL 1.1',
     'https://apps.apple.com/app/apple-store/id6809034872?pt=129181676&amp;ct=wordlelist-cup&amp;mt=8',
     `'${CAMPAIGN}'`, "'wl-house-dismissed:'", 'DAYS = 30', 'env(safe-area-inset-bottom'])
     ok(block.includes(s), `block is missing ${s}`);
-ok(!/<script[^>]*\ssrc=/i.test(block) && !/https?:\/\/(?!apps\.apple\.com|elmroots\.com|www\.w3\.org\/2000\/svg)/.test(block), 'block loads or links something unexpected');
+ok(!/<script[^>]*\ssrc=/i.test(block) && !/https?:\/\/(?!apps\.apple\.com|www\.w3\.org\/2000\/svg)/.test(block), 'block loads or links something unexpected');
 
 const WP = require('./build_word_pages.js');
 const built = WP.build({ dryRun: true });
@@ -65,7 +65,7 @@ ok(!wlCupLive(Date.UTC(2026, 11, 28)) && !wlCupLive(Date.UTC(2028, 0, 15)), 'gat
 /* ── 3. stubbed browser ── */
 function run({ ua = IPHONE, now = LIVE, search = '', stored = null, touch = 0, gtag = false } = {}) {
     const classes = new Set(), store = stored === null ? {} : { [`wl-house-dismissed:${CAMPAIGN}`]: String(stored) };
-    const docHandlers = {}, links = ['app', 'app', 'rules'].map(t => ({ t, handlers: {} }));
+    const docHandlers = {}, links = ['app', 'app'].map(t => ({ t, handlers: {} }));
     const el = {
         removed: false, remove() { this.removed = true; },
         querySelectorAll: () => links.map(l => ({ getAttribute: () => l.t, addEventListener: (e, f) => { l.handlers[e] = f; } })),
@@ -93,9 +93,10 @@ function run({ ua = IPHONE, now = LIVE, search = '', stored = null, touch = 0, g
 let r = run();
 ok(!r.el.removed && r.classes.has('wlha-on'), 'iPhone in window: banner not shown');
 ok(JSON.stringify(r.events()) === JSON.stringify([['house_ad_view', { campaign: CAMPAIGN, transport_type: 'beacon' }]]), 'view event not queued once via dataLayer');
-r.links[2].handlers.click();
+r.links[1].handlers.click();
 r.links[0].handlers.click();
-ok(r.events()[1][0] === 'house_ad_click' && r.events()[1][1].target === 'rules' && r.events()[2][1].target === 'app', 'click events wrong');
+ok(r.events()[1][0] === 'house_ad_click' && r.events()[1][1].target === 'app' && r.events()[2][1].target === 'app', 'click events wrong');
+ok(!/data-t="rules"|cup-rules/.test(block), 'Rules link should be gone');
 r.docHandlers.focusin({ target: { tagName: 'INPUT' } });
 ok(r.classes.has('wlha-kb'), 'not hidden while an input is focused');
 r.docHandlers.focusout({});
