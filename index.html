@@ -321,7 +321,7 @@
             text-align: center;
             transition: border-color 0.3s ease;
             /* CLS fix: reserve space, hide visually until JS populates */
-            min-height: 4.5rem;
+            min-height: 5.75rem;
             visibility: hidden;
         }
 
@@ -353,6 +353,13 @@
         }
 
         .banner-text strong { font-weight: 700; }
+
+        .banner-meta {
+            margin-top: 0.35rem;
+            font-size: 0.82rem;
+            color: #818384;
+            letter-spacing: 0.04em;
+        }
 
         /* ─── Word List ─── */
         @keyframes fadeIn {
@@ -673,6 +680,20 @@
                    String(d.getDate()).padStart(2, '0');
         }
 
+        /* ── puzzle number: days since Wordle #0 (2021-06-19), local frame ── */
+        function puzzleNumber(localDateStr) {
+            var p = localDateStr.split('-');
+            return Math.round((Date.UTC(+p[0], +p[1] - 1, +p[2]) - Date.UTC(2021, 5, 19)) / 86400000);
+        }
+
+        /* ── banner sub-line, e.g. "Wordle #2,020 · Wed, Dec 30" ── */
+        function bannerMeta(localDateStr) {
+            var p = localDateStr.split('-');
+            var d = new Date(+p[0], +p[1] - 1, +p[2]);
+            return '<p class="banner-meta">Wordle #' + puzzleNumber(localDateStr).toLocaleString('en-US') + ' · ' +
+                   d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + '</p>';
+        }
+
         /* ── freshness check ──
          *  On revisit (e.g. stale Safari tab), fetch meta.json bypassing
          *  cache.  If the wordle_date has changed since the page was first
@@ -804,13 +825,15 @@
                 banner.className = 'banner played';
                 banner.innerHTML =
                     '<div class="banner-icon">⚠️ 🔍 ⚠️</div>' +
-                    '<p class="banner-text">Today\'s word <strong>has been played before!</strong></p>';
+                    '<p class="banner-text">Today\'s word <strong>has been played before!</strong></p>' +
+                    bannerMeta(localDate);
                 wordlist.classList.remove('glowing');
             } else {
                 banner.className = 'banner fresh';
                 banner.innerHTML =
                     '<div class="banner-icon">✨</div>' +
-                    '<p class="banner-text">Today\'s word has <strong class="c-yellow">NEVER</strong> been played before!</p>';
+                    '<p class="banner-text">Today\'s word has <strong class="c-yellow">NEVER</strong> been played before!</p>' +
+                    bannerMeta(localDate);
                 wordlist.classList.add('glowing');
             }
         }).catch(function (err) {
