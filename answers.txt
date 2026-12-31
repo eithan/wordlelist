@@ -2,6 +2,7 @@
 # Format: WORD PUZZLE# MM/DD/YY   (trailing @ = repeat answer)
 # Puzzle numbers with a/b suffix = NYT changed the answer mid-day (two valid words that date).
 # This file drives played-dates.json via build_played_dates.js and is appended to daily by update_wordle.js.
+TIMID 2020 12/30/26
 IMPLY 2019 12/29/26
 SLEET 2018 12/28/26
 GUILT 2017 12/27/26
